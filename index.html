@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adverbs of Quantity</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =====================
+     HERO
+     ===================== -->
+<div class="hero">
+  <h1>Adverbs of Quantity</h1>
+  <p class="sub">Adverbios de cantidad — English ↔ Español</p>
+  <div class="hbadges">
+    <span class="hbadge">15 adverbios</span>
+    <span class="hbadge">too much · too many · enough</span>
+    <span class="hbadge">Countable / Uncountable</span>
+    <span class="hbadge">Flashcards · Quiz</span>
+  </div>
+</div>
+
+<!-- =====================
+     NAV  (order: Vocabulario → Countable/Uncountable → Flashcards → Quiz)
+     ===================== -->
+<nav>
+  <div class="nav-inner">
+    <button class="nbtn on" onclick="show('vocab',this)">
+      <i class="ti ti-cards"></i> Vocabulary
+    </button>
+    <button class="nbtn" onclick="show('countable',this)">
+      <i class="ti ti-arrows-left-right"></i> Countable / Uncountable
+    </button>
+    <button class="nbtn" onclick="show('structures',this)">
+      <i class="ti ti-list-check"></i> Structures
+    </button>
+    <button class="nbtn" onclick="show('flip',this)">
+      <i class="ti ti-refresh"></i> Flashcards
+    </button>
+    <button class="nbtn" onclick="show('quiz',this)">
+      <i class="ti ti-brain"></i> Quiz
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ========================
+       1. VOCABULARIO
+       ======================== -->
+  <div class="sec show" id="sec-vocab">
+    <div class="sh">
+      <h2>Complete vocabulary</h2>
+      <p>Click on each card to see an example of use</p>
+    </div>
+
+    <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:10px">
+      The 3 specials
+    </p>
+    <div class="special-row">
+      <div class="sp-card" style="border-color:#E87BA0">
+        <div class="sw" style="color:#9c2a4f">too much</div>
+        <div class="sn" style="color:#E87BA0">Demasiado — incontable</div>
+        <div class="se">She drank <b>too much</b> coffee.</div>
+      </div>
+      <div class="sp-card" style="border-color:#9B7FD4">
+        <div class="sw" style="color:#5a3d99">too many</div>
+        <div class="sn" style="color:#9B7FD4">Demasiados — contable</div>
+        <div class="se">There are <b>too many</b> cars here.</div>
+      </div>
+      <div class="sp-card" style="border-color:#1D9E75">
+        <div class="sw" style="color:#085041">enough</div>
+        <div class="sn" style="color:#1D9E75">Suficiente — ambos</div>
+        <div class="se">We have <b>enough</b> time.</div>
+      </div>
+    </div>
+
+    <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:10px">
+      The 12 adverbs of quantity
+    </p>
+    <div class="notebook-grid" id="nbgrid"></div>
+  </div>
+
+  <!-- ========================
+       2. COUNTABLE / UNCOUNTABLE
+       ======================== -->
+  <div class="sec" id="sec-countable">
+    <div class="sh">
+      <h2>Countable / Uncountable</h2>
+      <p>What type of noun is each adverb used with?</p>
+    </div>
+
+    <!-- Countable vs Uncountable columns -->
+    <div class="cu-grid">
+      <div class="cu-card" style="border-top:3px solid #378ADD">
+        <div class="cu-card-title" style="color:#0C447C">
+          <i class="ti ti-stack-2"></i> Countable nouns
+        </div>
+        <p class="cu-card-desc">Nouns you can count: <em>books, cars, people…</em></p>
+        <span class="pill p-blue">too many</span>
+        <span class="pill p-blue">many</span>
+        <span class="pill p-blue">few</span>
+        <span class="pill p-blue">a few</span>
+        <span class="pill p-blue">several</span>
+      </div>
+      <div class="cu-card" style="border-top:3px solid #1D9E75">
+        <div class="cu-card-title" style="color:#085041">
+          <i class="ti ti-droplet"></i> Uncountable nouns
+        </div>
+        <p class="cu-card-desc">Nouns you CAN'T count: <em>water, money, music…</em></p>
+        <span class="pill p-green">too much</span>
+        <span class="pill p-green">much</span>
+        <span class="pill p-green">little</span>
+        <span class="pill p-green">a little</span>
+        <span class="pill p-green">little bit</span>
+      </div>
+    </div>
+
+    <!-- Both -->
+    <div class="cu-both">
+      <div class="cu-both-title">
+        <i class="ti ti-arrows-left-right"></i> Used with BOTH — con los dos tipos
+      </div>
+      <span class="pill p-amber">enough</span>
+      <span class="pill p-amber">more</span>
+      <span class="pill p-amber">less</span>
+      <span class="pill p-amber">very</span>
+      <span class="pill p-amber">quite</span>
+      <span class="pill p-amber">barely</span>
+      <span class="pill p-amber">some</span>
+      <span class="pill p-amber">a lot of</span>
+    </div>
+
+    <!-- Trick: few vs a few -->
+    <div class="trick-box">
+      <div class="trick-title">
+        <i class="ti ti-alert-triangle" style="color:#E8C832"></i>
+        Truco: few vs a few — little vs a little
+      </div>
+      <div class="trick-grid">
+        <div class="trick-neg">
+          <div class="tlabel">few / little → negativo</div>
+          <p>I have <strong>few</strong> friends. <em>(casi ninguno 😕)</em></p>
+          <p>There is <strong>little</strong> water. <em>(casi nada)</em></p>
+        </div>
+        <div class="trick-pos">
+          <div class="tlabel">a few / a little → positivo</div>
+          <p>I have <strong>a few</strong> friends. <em>(algunos 😊)</em></p>
+          <p>There is <strong>a little</strong> water. <em>(algo queda)</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- too much vs too many vs enough -->
+    <div class="trick-box">
+      <div class="trick-title">
+        <i class="ti ti-alert-triangle" style="color:#E87BA0"></i>
+        too much vs too many vs enough
+      </div>
+      <div class="special-compare">
+        <div class="sc-card" style="background:#FFF0F5;border:1.5px solid #E87BA0">
+          <div class="sc-word" style="color:#9c2a4f">too many</div>
+          <div class="sc-note" style="color:#E87BA0">contable · exceso</div>
+          <div class="sc-ex">There are <b>too many</b> cars.</div>
+        </div>
+        <div class="sc-card" style="background:#FAEEDA;border:1.5px solid #BA7517">
+          <div class="sc-word" style="color:#633806">too much</div>
+          <div class="sc-note" style="color:#BA7517">incontable · exceso</div>
+          <div class="sc-ex">She drank <b>too much</b> coffee.</div>
+        </div>
+        <div class="sc-card" style="background:#E1F5EE;border:1.5px solid #1D9E75">
+          <div class="sc-word" style="color:#085041">enough</div>
+          <div class="sc-note" style="color:#1D9E75">ambos · suficiente</div>
+          <div class="sc-ex">We have <b>enough</b> food.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================
+       3. ESTRUCTURAS
+       ======================== -->
+  <div class="sec" id="sec-structures">
+    <div class="sh">
+      <h2>Structures: Positive · Negative · Question </h2>
+      <p>Aprende cómo usar <strong>too much</strong>, <strong>too many</strong> y <strong>enough</strong> en los 3 tipos de oración</p>
+    </div>
+
+    <!-- TOO MANY -->
+    <div class="str-block">
+      <div class="str-header" style="background:linear-gradient(135deg,#9B7FD4,#7B5EA7)">
+        <div class="str-word">too many</div>
+        <div class="str-sub">Demasiados/as · solo con sustantivos CONTABLES (plurales)</div>
+        <div class="str-formula">Subject + verb + <span class="fhl">too many</span> + countable noun</div>
+      </div>
+      <div class="str-rows">
+        <!-- Positive -->
+        <div class="str-row positive">
+          <div class="str-badge pos-badge"><i class="ti ti-plus"></i> Positive</div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart sub">Subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart verb">verb</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">too many</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun (plural)</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">There are <strong>too many</strong> students in this class.</div>
+              <div class="str-ex">She has <strong>too many</strong> books on her desk.</div>
+              <div class="str-ex">We bought <strong>too many</strong> chairs for the room.</div>
+            </div>
+            <div class="str-translation">Hay demasiados estudiantes en esta clase.</div>
+          </div>
+        </div>
+        <!-- Negative -->
+        <div class="str-row negative">
+          <div class="str-badge neg-badge"><i class="ti ti-minus"></i> Negative</div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart sub">Subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart verb">don't/doesn't/isn't</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">too many</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">There aren't <strong>too many</strong> problems today.</div>
+              <div class="str-ex">I don't have <strong>too many</strong> things to carry.</div>
+              <div class="str-ex">She doesn't eat <strong>too many</strong> sweets.</div>
+            </div>
+            <div class="str-translation">No hay demasiados problemas hoy.</div>
+          </div>
+        </div>
+        <!-- Question -->
+        <div class="str-row question">
+          <div class="str-badge q-badge"><i class="ti ti-help"></i> Question </div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart aux">Are/Do/Does</span>
+              <span class="fplus">+</span>
+              <span class="fpart sub">subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">too many</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun</span>
+              <span class="fpart punc">?</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">Are there <strong>too many</strong> people at the party?</div>
+              <div class="str-ex">Do you have <strong>too many</strong> assignments this week?</div>
+              <div class="str-ex">Are there <strong>too many</strong> cars in the parking lot?</div>
+            </div>
+            <div class="str-translation">¿Hay demasiada gente en la fiesta?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOO MUCH -->
+    <div class="str-block">
+      <div class="str-header" style="background:linear-gradient(135deg,#E87BA0,#c4507a)">
+        <div class="str-word">too much</div>
+        <div class="str-sub">Demasiado/a · only with uncountable nouns</div>
+        <div class="str-formula">Subject + verb + <span class="fhl">too much</span> + uncountable noun</div>
+      </div>
+      <div class="str-rows">
+        <!-- Positive -->
+        <div class="str-row positive">
+          <div class="str-badge pos-badge"><i class="ti ti-plus"></i> Positive</div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart sub">Subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart verb">verb</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">too much</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun (uncountable)</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">She drinks <strong>too much</strong> coffee every day.</div>
+              <div class="str-ex">He spends <strong>too much</strong> money on clothes.</div>
+              <div class="str-ex">There is <strong>too much</strong> noise in this room.</div>
+            </div>
+            <div class="str-translation">Ella bebe demasiado café todos los días.</div>
+          </div>
+        </div>
+        <!-- Negative -->
+        <div class="str-row negative">
+          <div class="str-badge neg-badge"><i class="ti ti-minus"></i> Negative</div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart sub">Subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart verb">don't/doesn't/isn't</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">too much</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">I don't eat <strong>too much</strong> sugar.</div>
+              <div class="str-ex">There isn't <strong>too much</strong> traffic right now.</div>
+              <div class="str-ex">She doesn't spend <strong>too much</strong> time on her phone.</div>
+            </div>
+            <div class="str-translation">No como demasiada azúcar.</div>
+          </div>
+        </div>
+        <!-- Question -->
+        <div class="str-row question">
+          <div class="str-badge q-badge"><i class="ti ti-help"></i> Question</div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart aux">Is/Do/Does</span>
+              <span class="fplus">+</span>
+              <span class="fpart sub">subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">too much</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun</span>
+              <span class="fpart punc">?</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">Is there <strong>too much</strong> salt in the soup?</div>
+              <div class="str-ex">Do you drink <strong>too much</strong> coffee?</div>
+              <div class="str-ex">Is there <strong>too much</strong> work for one person?</div>
+            </div>
+            <div class="str-translation">¿Hay demasiada sal en la sopa?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENOUGH -->
+    <div class="str-block">
+      <div class="str-header" style="background:linear-gradient(135deg,#1D9E75,#0f6e52)">
+        <div class="str-word">enough</div>
+        <div class="str-sub">Suficiente · with COUNTABLE and UNCOUNTABLE nouns</div>
+        <div class="str-formula">Subject + verb + <span class="fhl">enough</span> + noun &nbsp;|&nbsp; adjective + <span class="fhl">enough</span></div>
+      </div>
+      <div class="str-rows">
+        <!-- Positive -->
+        <div class="str-row positive">
+          <div class="str-badge pos-badge"><i class="ti ti-plus"></i> Positive</div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart sub">Subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart verb">verb</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">enough</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">We have <strong>enough</strong> food for everyone.</div>
+              <div class="str-ex">She has <strong>enough</strong> time to finish the test.</div>
+              <div class="str-ex">There are <strong>enough</strong> chairs for all the students.</div>
+            </div>
+            <div class="str-translation">Tenemos suficiente comida para todos.</div>
+            <div class="str-tip">💡 <strong>enough</strong> también va DESPUÉS del adjetivo:<br>
+              <em>The soup is hot <strong>enough</strong>.</em> — La sopa está suficientemente caliente.
+            </div>
+          </div>
+        </div>
+        <!-- Negative -->
+        <div class="str-row negative">
+          <div class="str-badge neg-badge"><i class="ti ti-minus"></i> Negative</div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart sub">Subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart verb">don't/doesn't/isn't</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">enough</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">I don't have <strong>enough</strong> money to buy it.</div>
+              <div class="str-ex">There isn't <strong>enough</strong> light in this room.</div>
+              <div class="str-ex">We don't have <strong>enough</strong> time to finish.</div>
+            </div>
+            <div class="str-translation">No tengo suficiente dinero para comprarlo.</div>
+            <div class="str-tip">💡 Con adjetivo en negativo:<br>
+              <em>The coffee isn't hot <strong>enough</strong>.</em> — El café no está suficientemente caliente.
+            </div>
+          </div>
+        </div>
+        <!-- Question -->
+        <div class="str-row question">
+          <div class="str-badge q-badge"><i class="ti ti-help"></i> Question</div>
+          <div class="str-content">
+            <div class="str-formula-row">
+              <span class="fpart aux">Is/Do/Does</span>
+              <span class="fplus">+</span>
+              <span class="fpart sub">subject</span>
+              <span class="fplus">+</span>
+              <span class="fpart key">enough</span>
+              <span class="fplus">+</span>
+              <span class="fpart noun">noun</span>
+              <span class="fpart punc">?</span>
+            </div>
+            <div class="str-examples">
+              <div class="str-ex">Do we have <strong>enough</strong> chairs for everyone?</div>
+              <div class="str-ex">Is there <strong>enough</strong> water in the bottle?</div>
+              <div class="str-ex">Do you have <strong>enough</strong> time to help me?</div>
+            </div>
+            <div class="str-translation">¿Tenemos suficientes sillas para todos?</div>
+            <div class="str-tip">💡 With an adjective in a question:<br>
+              <em>Is the room big <strong>enough</strong>?</em> — ¿El cuarto es suficientemente grande?
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick reference table -->
+    <div class="ref-table-wrap">
+      <div class="sh" style="margin-bottom:.75rem"><h2>Summary table</h2></div>
+      <div style="overflow-x:auto">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Word</th>
+              <th>Type of noun</th>
+              <th>Positive ✅</th>
+              <th>Negative ❌</th>
+              <th>Question ❓</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tw purple-t">too many</td>
+              <td>Countable (plural)</td>
+              <td><em>There are too many cars.</em></td>
+              <td><em>There aren't too many problems.</em></td>
+              <td><em>Are there too many students?</em></td>
+            </tr>
+            <tr>
+              <td class="tw pink-t">too much</td>
+              <td>uncountable</td>
+              <td><em>She drinks too much coffee.</em></td>
+              <td><em>I don't eat too much sugar.</em></td>
+              <td><em>Is there too much salt?</em></td>
+            </tr>
+            <tr>
+              <td class="tw teal-t">enough</td>
+              <td>"Both"</td>
+              <td><em>We have enough food.</em></td>
+              <td><em>I don't have enough money.</em></td>
+              <td><em>Do we have enough time?</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================
+       4. FLASHCARDS
+       ======================== -->
+  <div class="sec" id="sec-flip">
+    <div class="sh">
+      <h2>Flashcards</h2>
+      <p>Click on each card to see the translation</p>
+    </div>
+    <div class="flip-grid" id="flipgrid"></div>
+  </div>
+
+  <!-- ========================
+       4. QUIZ
+       ======================== -->
+  <div class="sec" id="sec-quiz">
+    <div class="sh">
+      <h2>Quiz</h2>
+      <p>Choose the correct adverb for each sentence</p>
+    </div>
+    <div class="qheader">
+      <i class="ti ti-trophy" style="font-size:22px;color:#E8C832"></i>
+      <span class="qscore" id="qsc">0</span>
+      <span style="font-size:14px;color:var(--muted)">&nbsp;/&nbsp;<span id="qtot">12</span></span>
+      <div class="qpbar"><div class="qpfill" id="qpf" style="width:0%"></div></div>
+      <button class="btn-r" style="padding:7px 16px;font-size:13px" onclick="buildQuiz()">Reiniciar</button>
+    </div>
+    <div id="qcont"></div>
+  </div>
+
+</main>
+
+<footer>Adverbs of Quantity · English Grammar · Interactive Guide</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
